@@ -9,10 +9,9 @@ public partial class App : Application
     {
         if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)
         {
-            // Create sensors
             var sensors = new Sensors();
+            var station = new WeatherStation(sensors);
 
-            // Create displays (separate windows)
             var current = new Displays.CurrentConditionsWindow();
             var stats = new Displays.StatsWindow();
             var forecast = new Displays.ForecastWindow();
@@ -21,15 +20,12 @@ public partial class App : Application
             stats.Show();
             forecast.Show();
 
-            // Create weather station and wire displays
-            var station = new WeatherStation(
-                sensors,
-                current,
-                stats,
-                forecast
-            );
+            // Register observers
+            station.RegisterObserver(current);
+            station.RegisterObserver(stats);
+            station.RegisterObserver(forecast);
 
-            // Simulate a measurement update
+            // Simulate update
             station.MeasurementChanged();
         }
 

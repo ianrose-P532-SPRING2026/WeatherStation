@@ -2,14 +2,14 @@ using Avalonia.Controls;
 
 namespace WeatherMonitoringApp.Displays;
 
-public partial class ForecastWindow : Window
+public partial class ForecastWindow : Observer
 {
     public ForecastWindow()
     {
         InitializeComponent();
     }
 
-    public void Update(WeatherData data)
+    public override void Update(WeatherData data)
     {
         DisplayText.Text =
             $"(Forecast)\nBased on pressure: {data.Pressure}";

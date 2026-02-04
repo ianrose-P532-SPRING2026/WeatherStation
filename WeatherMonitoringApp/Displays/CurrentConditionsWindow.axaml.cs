@@ -2,14 +2,14 @@ using Avalonia.Controls;
 
 namespace WeatherMonitoringApp.Displays;
 
-public partial class CurrentConditionsWindow : Window
+public partial class CurrentConditionsWindow : Observer
 {
     public CurrentConditionsWindow()
     {
         InitializeComponent();
     }
 
-    public void Update(WeatherData data)
+    public override void Update(WeatherData data)
     {
         DisplayText.Text =
             $"Temp: {data.Temperature}\n" +

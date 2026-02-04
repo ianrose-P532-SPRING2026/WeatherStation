@@ -76,3 +76,4 @@
 /workspaces/dotnet-2/WeatherMonitoringApp/obj/Debug/net9.0/WeatherMonitoringApp.pdb
 /workspaces/dotnet-2/WeatherMonitoringApp/obj/Debug/net9.0/WeatherMonitoringApp.genruntimeconfig.cache
 /workspaces/dotnet-2/WeatherMonitoringApp/obj/Debug/net9.0/ref/WeatherMonitoringApp.dll
+/workspaces/dotnet-2/WeatherMonitoringApp/obj/Debug/net9.0/WeatherMonitoringApp.sourcelink.json

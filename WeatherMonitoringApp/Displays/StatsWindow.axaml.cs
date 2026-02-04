@@ -2,14 +2,14 @@ using Avalonia.Controls;
 
 namespace WeatherMonitoringApp.Displays;
 
-public partial class StatsWindow : Window
+public partial class StatsWindow : Observer
 {
     public StatsWindow()
     {
         InitializeComponent();
     }
 
-    public void Update(WeatherData data)
+    public override void Update(WeatherData data)
     {
         DisplayText.Text =
             $"(Stats)\nTemp avg: {data.Temperature}\nHumidity avg: {data.Humidity}";
